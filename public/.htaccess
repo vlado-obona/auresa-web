@@ -1,6 +1,12 @@
 # Preferuj statický index.html pred index.php (Astro statický web)
 DirectoryIndex index.html index.htm
 
+# UTF-8 pre textové súbory (llms.txt, robots.txt) — inak Apache pošle text/plain bez charsetu
+# a niektoré nástroje zobrazia diakritiku rozbitú.
+<IfModule mod_mime.c>
+  AddCharset utf-8 .txt
+</IfModule>
+
 # Vlastná 404 (Astro dist/404.html) — bez tohto Apache servíruje default 404
 ErrorDocument 404 /404.html
 
