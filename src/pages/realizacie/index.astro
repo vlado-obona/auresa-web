@@ -25,7 +25,7 @@ const description = 'Vybrané realizácie interiérového dizajnu — dentálne 
       <button type="button" class="au-filter-btn" data-filter="domy">Domy a byty</button>
       <button type="button" class="au-filter-btn" data-filter="kancelarie">Kancelárie</button>
     </div>
-    <RealizacieGrid items={items} />
+    <RealizacieGrid items={items} eager={3} />
   </div>
 </BaseLayout>
 

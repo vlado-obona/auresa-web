@@ -1,6 +1,7 @@
 ---
 /* Hero — split text + portrét. */
 import { SITE } from '../data/site';
+import { img } from '../lib/img';
 ---
 <section class="d1-cover" id="top">
   <div class="d1-cover-frame">
@@ -14,10 +15,8 @@ import { SITE } from '../data/site';
   </div>
   <figure class="d1-cover-portrait">
     <img
-      src="/images/denisa_main.webp"
+      {...img('/images/denisa_main.webp', '(max-width: 900px) 100vw, 45vw')}
       alt={`${SITE.author} — zakladateľka Auresa Design Studio`}
-      width="933"
-      height="1400"
       loading="eager"
       fetchpriority="high"
       decoding="async"

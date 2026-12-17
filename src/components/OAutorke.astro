@@ -1,12 +1,13 @@
 ---
 /* O autorke — portrét + bio + podpis. */
 import { SITE } from '../data/site';
+import { img } from '../lib/img';
 ---
 <section class="d1-section d1-about" id="o-mne">
   <div class="d1-eyebrow"><span class="d1-eyebrow-title">O autorke</span></div>
   <div class="d1-about-grid">
     <figure class="d1-about-portrait">
-      <img src="/images/denisa_confident.webp" alt={`${SITE.author} — interiérová dizajnérka`} width="933" height="1400" loading="lazy" decoding="async" />
+      <img {...img('/images/denisa_confident.webp', '(max-width: 900px) 100vw, 40vw')} alt={`${SITE.author} — interiérová dizajnérka`} loading="lazy" decoding="async" />
     </figure>
     <div class="d1-about-text">
       <p class="d1-about-lead">

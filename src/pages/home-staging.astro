@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Gallery from '../components/Gallery.astro';
+import { img } from '../lib/img';
 const title = 'Home staging pre realitné kancelárie | Auresa';
 const description = 'Príprava bytov, domov a komerčných priestorov pred predajom alebo prenájmom. Pomáhame ukázať potenciál nehnuteľnosti a odprezentovať ju v najlepšom svetle.';
 /* Galéria — vizuály home stagingu (koláž ostáva hero, nie je v galérii). */
@@ -17,7 +18,7 @@ const galeria = [
   </section>
 
   <figure class="au-hs-hero-media">
-    <img src="/images/homestaging_kolaz.webp" alt="Home staging — príprava priestoru pred predajom" loading="eager" fetchpriority="high" decoding="async" />
+    <img {...img('/images/homestaging_kolaz.webp', '100vw')} alt="Home staging — príprava priestoru pred predajom" loading="eager" fetchpriority="high" decoding="async" />
   </figure>
 
   <article class="au-prose">

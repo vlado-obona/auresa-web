@@ -1,6 +1,7 @@
 ---
 /* Home staging — teaser PÁS na homepage (pod 3 kartami, nad O autorke).
    Zámerný kontrast voči tmavým foto-kartám: svetlé bone pozadie = „iná vrstva". */
+import { img } from '../lib/img';
 ---
 <section class="au-hs-teaser" id="home-staging-teaser">
   <div class="au-hs-grid">
@@ -11,7 +12,7 @@
       <a class="au-hs-cta" href="/home-staging/">Zistiť viac <span class="arr">→</span></a>
     </div>
     <figure class="au-hs-media">
-      <img src="/images/homestaging_kolaz.webp" alt="Home staging — príprava priestoru pred predajom" loading="lazy" decoding="async" />
+      <img {...img('/images/homestaging_kolaz.webp', '(max-width: 900px) 100vw, 60vw')} alt="Home staging — príprava priestoru pred predajom" loading="lazy" decoding="async" />
     </figure>
   </div>
 </section>

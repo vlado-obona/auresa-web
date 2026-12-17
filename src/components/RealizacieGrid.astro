@@ -9,8 +9,16 @@ interface Item {
   hlavna_foto: string;
   vertikala: string;
 }
-interface Props { items: Item[]; }
-const { items } = Astro.props;
+interface Props {
+  items: Item[];
+  /** koľko prvých kariet načítať hneď (LCP nad zlomom); ostatné lazy */
+  eager?: number;
+  /** úroveň nadpisu karty — 2 (všade je mriežka hneď pod h1; 3 len ak by nad ňou bol h2) */
+  headingLevel?: 2 | 3;
+}
+const { items, eager = 0, headingLevel = 2 } = Astro.props;
+const H = headingLevel === 2 ? 'h2' : 'h3';
+import { img } from '../lib/img';
 const STATUS_LABEL: Record<string, string> = {
   realizacia: 'Realizácia',
   render: 'Render',
@@ -18,14 +26,14 @@ const STATUS_LABEL: Record<string, string> = {
 };
 ---
 <div class="au-card-grid">
-  {items.map((r) => (
+  {items.map((r, i) => (
     <a class="au-card" href={`/realizacie/${r.slug}/`} data-vertikala={r.vertikala}>
       <figure class="au-card-media">
-        <img src={r.hlavna_foto} alt={`${r.nazov} — ${r.lokalita}`} loading="lazy" decoding="async" />
+        <img {...img(r.hlavna_foto, '(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw')} alt={`${r.nazov} — ${r.lokalita}`} loading={i < eager ? 'eager' : 'lazy'} fetchpriority={i === 0 && eager > 0 ? 'high' : undefined} decoding="async" />
         <span class="au-badge">{STATUS_LABEL[r.status] ?? r.status}</span>
       </figure>
       <div class="au-card-body">
-        <h3 class="au-card-title">{r.nazov}</h3>
+        <H class="au-card-title">{r.nazov}</H>
         <div class="au-label">{r.lokalita} · {r.rok}</div>
       </div>
     </a>

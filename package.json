@@ -5,7 +5,9 @@
   "type": "module",
   "description": "auresa.sk — Auresa Design Studio (Astro static + Decap CMS)",
   "scripts": {
+    "predev": "node scripts/img-variants.mjs",
     "dev": "astro dev",
+    "prebuild": "node scripts/img-variants.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Gallery from '../../components/Gallery.astro';
+import { img } from '../../lib/img';
 import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -18,7 +19,7 @@ const galeriaImgs = (d.galeria ?? []) as string[];
 ---
 <BaseLayout title={title} description={d.perex} ogImage={d.hlavna_foto}>
   <section class="au-real-hero">
-    <img src={d.hlavna_foto} alt={`${d.nazov} — ${d.lokalita}`} loading="eager" fetchpriority="high" decoding="async" />
+    <img {...img(d.hlavna_foto, '100vw')} alt={`${d.nazov} — ${d.lokalita}`} loading="eager" fetchpriority="high" decoding="async" />
   </section>
 
   <article class="d1-section au-real-detail" style="border-top:0">

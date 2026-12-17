@@ -15,3 +15,7 @@ public/api/composer.lock
 # os / editor
 .DS_Store
 Thumbs.db
+
+# generované pri builde (scripts/img-variants.mjs)
+public/images/_w/
+src/data/img-manifest.generated.json

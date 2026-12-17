@@ -151,7 +151,18 @@ import { GA4_ID, GTM_ID } from '../data/site';
       // neúplný/žiadny/expirovaný súhlas → banner; predvyplň podľa známych hodnôt
       // (nový návštevník = oboje OFF; migrácia starého = analytics podľa state, marketing OFF)
       setToggles(c ? c.analytics : 'denied', c ? c.marketing : 'denied');
-      showBanner();
+      // PageSpeed/CLS: lišta sa zobrazí až po načítaní webfontov (max 2 s). Inak sa jej text
+      // po dotiahnutí fontu prelomí inak, lišta zmení výšku a „poskočí" (layout shift ~0,12).
+      // Na súhlas to nemá vplyv — žiadny tag sa pred voľbou aj tak nespúšťa.
+      let shown = false;
+      const showOnce = function () { if (!shown) { shown = true; showBanner(); } };
+      const afterFonts = function () {
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(showOnce, showOnce);
+        else showOnce();
+      };
+      if (document.readyState === 'complete') afterFonts();
+      else window.addEventListener('load', afterFonts, { once: true });
+      setTimeout(showOnce, 2000);
     } else {
       apply(c.analytics, c.marketing);
     }

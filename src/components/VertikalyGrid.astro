@@ -2,6 +2,7 @@
 /* Tri vertikály — triptych. Karta 01 má fotku, 02 a 03 sú čisté placeholdery
    (bone bg). Klik otvára SidePanel cez data-panel. */
 import { VERTS } from '../data/site';
+import { img } from '../lib/img';
 ---
 <section class="d1-verts-section" id="vertikaly">
   <div class="d1-verts-head">
@@ -16,17 +17,16 @@ import { VERTS } from '../data/site';
         type="button"
         class={`d1-door ${v.cardPhoto ? 'd1-door--photo' : 'd1-door--ph'}`}
         data-panel={v.key}
-        aria-label={`${v.title} — otvoriť detail`}
       >
         {v.cardPhoto && (
           <div class="d1-door-img">
-            <img src={v.cardPhoto} alt={v.title} width="1800" height="1200" loading="lazy" decoding="async" />
+            <img {...img(v.cardPhoto, '(max-width: 900px) 100vw, 33vw')} alt="" loading="lazy" decoding="async" />
           </div>
         )}
         <div class="d1-door-overlay">
           <span class="au-label d1-door-num">{v.num}</span>
           <div class="d1-door-foot">
-            <h3>{v.title}</h3>
+            <h2>{v.title}</h2>
             <p class="d1-door-pull"><em>{v.cardQuote}</em></p>
             <span class="d1-door-cta">Vstúpte <span class="arr">→</span></span>
           </div>

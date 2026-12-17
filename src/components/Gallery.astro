@@ -3,11 +3,12 @@
    Lazy-loading náhľadov. */
 interface Props { images: string[]; alt: string; }
 const { images, alt } = Astro.props;
+import { img } from '../lib/img';
 ---
 <div class="au-gallery" data-gallery>
   {images.map((src, i) => (
     <button type="button" class="au-gallery-item" data-index={i} aria-label={`Zobraziť fotku ${i + 1} z ${images.length}`}>
-      <img src={src} alt={`${alt} — fotka ${i + 1}`} loading="lazy" decoding="async" />
+      <img {...img(src, '(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw')} alt={`${alt} — fotka ${i + 1}`} loading="lazy" decoding="async" />
     </button>
   ))}
 </div>
